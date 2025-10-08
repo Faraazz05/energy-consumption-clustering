@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Data Management - Energy Clustering{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:100px;">
+  <h3 class="text-accent mb-3">Data Management</h3>
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card card-custom p-3">
+        <h6 class="text-accent">Generate Synthetic Data</h6>
+        <div class="mb-2">
+          <label class="form-label text-secondary">Customers</label>
+          <input type="number" class="form-control" id="genCustomers" value="10000" min="100" max="100000">
+        </div>
+        <div class="mb-2">
+          <label class="form-label text-secondary">Months</label>
+          <input type="number" class="form-control" id="genMonths" value="12" min="1" max="36">
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="genAnomalies" checked>
+          <label class="form-check-label text-secondary" for="genAnomalies">Include anomalies</label>
+        </div>
+        <button class="btn btn-primary-custom" onclick="genData()">Generate</button>
+        <div id="genResult" class="text-secondary mt-3"></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-custom p-3">
+        <h6 class="text-accent">Upload CSV</h6>
+        <input class="form-control mb-2" type="file" id="uploadFile" accept=".csv">
+        <button class="btn btn-outline-info" onclick="upload()">Upload</button>
+        <div id="uploadResult" class="text-secondary mt-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function genData(){
+  const n = parseInt(document.getElementById('genCustomers').value);
+  const m = parseInt(document.getElementById('genMonths').value);
+  const a = document.getElementById('genAnomalies').checked;
+  const res = await fetch('/api/generate-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n_customers:n,n_months:m,include_anomalies:a,anomaly_rate:0.05})});
+  const j = await res.json();
+  document.getElementById('genResult').textContent = res.ok ? `Generated ${j.statistics.unique_customers} customers` : (j.error||'Error');
+}
+async function upload(){
+  const f = document.getElementById('uploadFile').files[0];
+  if(!f){ document.getElementById('uploadResult').textContent='Choose a file'; return; }
+  const fd = new FormData(); fd.append('file', f);
+  const res = await fetch('/api/upload-data',{method:'POST',body:fd});
+  const j = await res.json();
+  document.getElementById('uploadResult').textContent = res.ok ? `Columns: ${j.columns.join(', ')}` : (j.error||'Error');
+}
+</script>
+{% endblock %}

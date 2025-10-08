@@ -1,0 +1,14 @@
+/* Inter Regular Font (Placeholder content - replace with actual font file) */
+/* This is a placeholder file. In production, you would include the actual Inter-Regular.woff2 font file here */
+/* You can download Inter font from https://fonts.google.com/specimen/Inter */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('Inter-Regular.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Note: This is a CSS placeholder. The actual .woff2 file should be downloaded from Google Fonts and placed in this directory. */

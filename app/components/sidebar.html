@@ -1,0 +1,305 @@
+<div class="sidebar-container" id="sidebar">
+  <div class="sidebar-header">
+    <h6 class="text-accent mb-3">
+      <i class="fas fa-sliders-h me-2"></i>Control Panel
+    </h6>
+    <button class="btn-close-sidebar d-lg-none" onclick="toggleSidebar()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  
+  <!-- Data Generation Section -->
+  <div class="sidebar-section mb-4">
+    <h6 class="sidebar-section-title text-light mb-2">Data Generation</h6>
+    <div class="mb-2">
+      <label class="form-label text-secondary-custom">Customers</label>
+      <input type="range" class="form-range" id="customersRange" min="1000" max="100000" value="10000" step="1000">
+      <small class="text-secondary-custom">
+        <span id="customersValue">10,000</span> customers
+      </small>
+    </div>
+    <div class="mb-2">
+      <label class="form-label text-secondary-custom">Months</label>
+      <select class="form-select sidebar-select" id="monthsSelect">
+        <option value="6">6 months</option>
+        <option value="12" selected>12 months</option>
+        <option value="24">24 months</option>
+        <option value="36">36 months</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="includeAnomalies" checked>
+        <label class="form-check-label text-secondary-custom" for="includeAnomalies">
+          Include Anomalies (5%)
+        </label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="includeSeasonality" checked>
+        <label class="form-check-label text-secondary-custom" for="includeSeasonality">
+          Seasonal Variations
+        </label>
+      </div>
+    </div>
+    <button class="btn btn-primary-custom sidebar-btn" onclick="generateData()">
+      <i class="fas fa-magic me-2"></i>Generate Data
+    </button>
+  </div>
+  
+  <!-- Model Training Section -->
+  <div class="sidebar-section mb-4">
+    <h6 class="sidebar-section-title text-light mb-2">Model Training</h6>
+    <div class="mb-2">
+      <label class="form-label text-secondary-custom">K Selection Method</label>
+      <select class="form-select sidebar-select" id="methodSelect">
+        <option value="combined">Combined (Recommended)</option>
+        <option value="elbow">Elbow Method</option>
+        <option value="silhouette">Silhouette Analysis</option>
+        <option value="manual">Manual K</option>
+      </select>
+    </div>
+    <div class="mb-2" id="manualKContainer" style="display: none;">
+      <label class="form-label text-secondary-custom">Manual K Value</label>
+      <input type="number" class="form-control sidebar-input" id="manualK" min="2" max="20" value="5">
+    </div>
+    <div class="mb-3">
+      <label class="form-label text-secondary-custom">Scaling Method</label>
+      <select class="form-select sidebar-select" id="scalingMethod">
+        <option value="standard" selected>Standard Scaler</option>
+        <option value="robust">Robust Scaler</option>
+        <option value="minmax">MinMax Scaler</option>
+      </select>
+    </div>
+    <button class="btn btn-success sidebar-btn" onclick="trainModel()" disabled id="trainBtn">
+      <i class="fas fa-brain me-2"></i>Train Model
+    </button>
+  </div>
+  
+  <!-- Export Options -->
+  <div class="sidebar-section mb-4">
+    <h6 class="sidebar-section-title text-light mb-2">Export Reports</h6>
+    <div class="d-grid gap-2">
+      <button class="btn btn-warning sidebar-btn" onclick="exportReport('pdf')" disabled id="exportPdfBtn">
+        <i class="fas fa-file-pdf me-2"></i>Export PDF
+      </button>
+      <button class="btn btn-warning sidebar-btn" onclick="exportReport('excel')" disabled id="exportExcelBtn">
+        <i class="fas fa-file-excel me-2"></i>Export Excel
+      </button>
+      <button class="btn btn-outline-info sidebar-btn" onclick="exportReport('json')" disabled id="exportJsonBtn">
+        <i class="fas fa-file-code me-2"></i>Export JSON
+      </button>
+    </div>
+  </div>
+  
+  <!-- Status Section -->
+  <div class="sidebar-section">
+    <h6 class="sidebar-section-title text-light mb-2">System Status</h6>
+    <div class="status-item mb-2">
+      <div class="d-flex align-items-center">
+        <span class="badge bg-secondary me-2" id="dataStatus">No Data</span>
+        <small class="text-secondary-custom">Data Status</small>
+      </div>
+    </div>
+    <div class="status-item mb-2">
+      <div class="d-flex align-items-center">
+        <span class="badge bg-secondary me-2" id="modelStatus">No Model</span>
+        <small class="text-secondary-custom">Model Status</small>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="d-flex align-items-center">
+        <span class="badge bg-info me-2" id="apiStatus">Connected</span>
+        <small class="text-secondary-custom">API Status</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.sidebar-container {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.btn-close-sidebar {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.btn-close-sidebar:hover {
+  color: var(--accent-color);
+}
+
+.sidebar-section {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sidebar-section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.sidebar-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sidebar-select,
+.sidebar-input {
+  background: var(--accent-bg);
+  border: 1px solid var(--border-color);
+  color: var(--primary-text);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.sidebar-select:focus,
+.sidebar-input:focus {
+  background: var(--accent-bg);
+  border-color: var(--accent-color);
+  color: var(--primary-text);
+  box-shadow: 0 0 0 0.2rem rgba(100, 255, 218, 0.25);
+}
+
+.form-range {
+  background: transparent;
+}
+
+.form-range::-webkit-slider-track {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.form-range::-webkit-slider-thumb {
+  background: var(--accent-color);
+  border: none;
+}
+
+.form-range::-moz-range-track {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.form-range::-moz-range-thumb {
+  background: var(--accent-color);
+  border: none;
+}
+
+.status-item {
+  padding: 0.25rem 0;
+}
+
+@media (max-width: 991.98px) {
+  .sidebar-container {
+    position: fixed;
+    top: 70px;
+    left: -320px;
+    width: 300px;
+    height: calc(100vh - 70px);
+    z-index: 1050;
+    transition: left 0.3s ease;
+    border-radius: 0 12px 12px 0;
+  }
+  
+  .sidebar-container.show {
+    left: 0;
+  }
+}
+</style>
+
+<script>
+// Sidebar JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+  // Method select change handler
+  const methodSelect = document.getElementById('methodSelect');
+  const manualKContainer = document.getElementById('manualKContainer');
+  
+  methodSelect.addEventListener('change', function() {
+    if (this.value === 'manual') {
+      manualKContainer.style.display = 'block';
+    } else {
+      manualKContainer.style.display = 'none';
+    }
+  });
+  
+  // Range slider update
+  const range = document.getElementById('customersRange');
+  const value = document.getElementById('customersValue');
+  
+  range.addEventListener('input', function() {
+    value.textContent = parseInt(this.value).toLocaleString();
+  });
+});
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.toggle('show');
+}
+
+// Update status badges
+function updateDataStatus(type, text) {
+  const badge = document.getElementById('dataStatus');
+  const classes = {
+    success: 'bg-success',
+    loading: 'bg-warning',
+    error: 'bg-danger',
+    default: 'bg-secondary'
+  };
+  badge.className = `badge ${classes[type] || classes.default} me-2`;
+  badge.textContent = text;
+}
+
+function updateModelStatus(type, text) {
+  const badge = document.getElementById('modelStatus');
+  const classes = {
+    success: 'bg-success',
+    loading: 'bg-warning',
+    error: 'bg-danger',
+    default: 'bg-secondary'
+  };
+  badge.className = `badge ${classes[type] || classes.default} me-2`;
+  badge.textContent = text;
+}
+</script>

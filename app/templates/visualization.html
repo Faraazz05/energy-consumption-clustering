@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Visualizations - Energy Clustering{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:100px;">
+  <h3 class="text-accent mb-3">Visualization Gallery</h3>
+  <p class="text-secondary">Use the dashboard to generate model results, then return here to view focused charts.</p>
+  <div class="chart-container"><div id="viz-3d" style="height:450px;"></div></div>
+  <div class="chart-container"><div id="viz-2d" style="height:350px;"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async function(){
+  try{
+    const resp = await fetch('/api/get-visualizations');
+    const data = await resp.json();
+    if(!resp.ok) throw new Error(data.error||'Error');
+    const v = data.visualizations;
+    const fig3 = JSON.parse(v.cluster_3d); Plotly.newPlot('viz-3d', fig3.data, fig3.layout, {responsive:true});
+    const fig2 = JSON.parse(v.cluster_2d); Plotly.newPlot('viz-2d', fig2.data, fig2.layout, {responsive:true});
+  }catch(e){
+    document.getElementById('viz-3d').innerHTML='<div class="text-secondary p-4">Train model first.</div>';
+    document.getElementById('viz-2d').innerHTML='';
+  }
+})();
+</script>
+{% endblock %}

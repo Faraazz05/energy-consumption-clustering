@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Energy Consumption Clustering - Smart Analytics{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 80px;
+    }
+
+    .hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-color), #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        color: var(--secondary-text);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .feature-card {
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--accent-color), #4ecdc4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: var(--primary-bg);
+        font-size: 1.5rem;
+    }
+
+    .stats-counter {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-color);
+    }
+
+    .tech-badge {
+        background: rgba(100, 255, 218, 0.1);
+        border: 1px solid var(--accent-color);
+        color: var(--accent-color);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        margin: 0.25rem;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1 class="hero-title">Smart Energy Analytics</h1>
+                <p class="hero-subtitle">
+                    Discover hidden patterns in energy consumption data using advanced K-means clustering. 
+                    Identify customer segments, optimize pricing strategies, and drive sustainable energy management.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary-custom btn-lg">
+                        <i class="fas fa-chart-line me-2"></i>Start Analysis
+                    </a>
+                    <a href="{{ url_for('main.data_management') }}" class="btn btn-outline-info btn-lg">
+                        <i class="fas fa-database me-2"></i>Generate Data
+                    </a>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="mt-4">
+                    <p class="text-secondary-custom mb-2">Built with:</p>
+                    <div>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">scikit-learn</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">Plotly</span>
+                        <span class="tech-badge">Docker</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="text-center">
+                    <div id="hero-chart" style="height: 400px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="text-accent mb-3">Powerful Features</h2>
+            <p class="text-secondary-custom">Everything you need for comprehensive energy consumption analysis</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="text-accent">Smart Clustering</h4>
+                        <p class="text-secondary-custom">
+                            Advanced K-means algorithm with automatic optimal K detection using elbow method and silhouette analysis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h4 class="text-accent">Interactive Visualizations</h4>
+                        <p class="text-secondary-custom">
+                            Beautiful 3D scatter plots, elbow curves, silhouette analysis, and cluster profile radar charts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4 class="text-accent">Professional Reports</h4>
+                        <p class="text-secondary-custom">
+                            Generate comprehensive PDF and Excel reports with detailed analysis and actionable insights.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4 class="text-accent">Synthetic Data Generation</h4>
+                        <p class="text-secondary-custom">
+                            Create realistic energy consumption datasets with customizable parameters and seasonal variations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4 class="text-accent">RESTful API</h4>
+                        <p class="text-secondary-custom">
+                            Complete REST API for integration with external systems and automated workflows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="card card-custom feature-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mx-auto">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <h4 class="text-accent">Docker Ready</h4>
+                        <p class="text-secondary-custom">
+                            Containerized deployment with Docker Compose for easy scaling and production deployment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5" style="background: rgba(17, 34, 64, 0.5);">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4" data-aos="fade-up">
+                <div class="stats-counter" data-target="100000">0</div>
+                <p class="text-secondary-custom">Customers Analyzed</p>
+            </div>
+            <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stats-counter" data-target="6">0</div>
+                <p class="text-secondary-custom">Distinct Segments</p>
+            </div>
+            <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stats-counter" data-target="95">0</div>
+                <p class="text-secondary-custom">Accuracy %</p>
+            </div>
+            <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="stats-counter" data-target="24">0</div>
+                <p class="text-secondary-custom">Features Analyzed</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="text-accent mb-3">Ready to Get Started?</h2>
+            <p class="text-secondary-custom mb-4">
+                Transform your energy data into actionable insights with our advanced clustering platform.
+            </p>
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary-custom btn-lg me-3">
+                <i class="fas fa-rocket me-2"></i>Launch Dashboard
+            </a>
+            <a href="{{ url_for('main.data_management') }}" class="btn btn-outline-info btn-lg">
+                <i class="fas fa-play me-2"></i>Try Demo
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+
+    // Animated counters
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stats-counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const increment = target / 200;
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current).toLocaleString();
+            }, 10);
+        });
+    }
+
+    // Trigger counter animation when in view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+            }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const statsSection = document.querySelector('.stats-counter').closest('section');
+        observer.observe(statsSection);
+
+        // Create hero chart
+        createHeroChart();
+    });
+
+    function createHeroChart() {
+        const data = [{
+            x: ['Eco-Conscious', 'Average Family', 'High Consumer', 'Night Shift', 'Elderly', 'Business'],
+            y: [15, 35, 20, 10, 12, 8],
+            type: 'bar',
+            marker: {
+                color: ['#64ffda', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b']
+            }
+        }];
+
+        const layout = {
+            title: {
+                text: 'Customer Segments Distribution',
+                font: { color: '#e6f1ff' }
+            },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#8892b0' },
+            xaxis: { color: '#8892b0' },
+            yaxis: { 
+                color: '#8892b0',
+                title: 'Percentage (%)'
+            }
+        };
+
+        const config = {
+            displayModeBar: false,
+            responsive: true
+        };
+
+        Plotly.newPlot('hero-chart', data, layout, config);
+    }
+</script>
+{% endblock %}

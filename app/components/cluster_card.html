@@ -1,0 +1,21 @@
+<div class="card card-custom cluster-profile-card mb-3 p-3">
+  <div class="d-flex align-items-center mb-2">
+    <div class="rounded-circle me-2" style="width:28px;height:28px;background:#64ffda;"></div>
+    <div>
+      <strong class="text-light">Cluster {{ cluster_id }}</strong>
+      <div class="text-secondary small">{{ size }} customers ({{ percentage|round(1) }}%)</div>
+    </div>
+  </div>
+  <div class="text-secondary small mb-2">{{ interpretation or '' }}</div>
+  <div class="small">
+    {% if original_stats.monthly_consumption_kwh %}
+    <div class="d-flex justify-content-between"><span class="text-secondary">Avg kWh:</span><span class="text-accent">{{ original_stats.monthly_consumption_kwh.mean | round(0) }}</span></div>
+    {% endif %}
+    {% if original_stats.avg_household_size %}
+    <div class="d-flex justify-content-between"><span class="text-secondary">HH Size:</span><span class="text-accent">{{ original_stats.avg_household_size | round(1) }}</span></div>
+    {% endif %}
+    {% if original_stats.avg_income %}
+    <div class="d-flex justify-content-between"><span class="text-secondary">Income:</span><span class="text-accent">${{ original_stats.avg_income | round(0) | int | string | replace(',', '') }}</span></div>
+    {% endif %}
+  </div>
+</div>

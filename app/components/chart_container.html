@@ -1,0 +1,7 @@
+<div class="chart-container mb-4">
+  <div class="d-flex align-items-center mb-2 justify-content-between">
+    <h6 class="mb-0 text-accent">{{ title }}</h6>
+    {% if controls %}<div>{{ controls|safe }}</div>{% endif %}
+  </div>
+  <div id="{{ chart_id }}" style="height:{{ height|default('400') }}px;"></div>
+</div>
