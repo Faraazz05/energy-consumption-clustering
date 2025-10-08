@@ -10,14 +10,14 @@ ARG VERSION=1.0.0
 ARG VCS_REF
 
 # Add metadata labels
-LABEL maintainer="Energy Analytics Team <team@energyanalytics.com>" \
+LABEL maintainer="Energy Analytics Team sp_mohdfaraz@outlook.com" \
       org.label-schema.build-date=$BUILD_DATE \
       org.label-schema.name="energy-consumption-clustering" \
       org.label-schema.description="Advanced K-means clustering for energy consumption analysis" \
-      org.label-schema.url="https://github.com/energy-analytics/energy-consumption-clustering" \
+      org.label-schema.url="https://github.com/Faraazz05/energy-consumption-clustering" \
       org.label-schema.vcs-ref=$VCS_REF \
-      org.label-schema.vcs-url="https://github.com/energy-analytics/energy-consumption-clustering" \
-      org.label-schema.vendor="Energy Analytics Team" \
+      org.label-schema.vcs-url="https://github.com/Faraazz05/energy-consumption-clustering" \
+      org.label-schema.vendor="Mohd Faraz" \
       org.label-schema.version=$VERSION \
       org.label-schema.schema-version="1.0"
 

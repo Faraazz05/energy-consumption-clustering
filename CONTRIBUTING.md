@@ -31,7 +31,7 @@ This project adheres to a code of conduct that we expect all contributors to fol
 
 ### Prerequisites
 
-- Python 3.9+ 
+- Python 3.9+
 - Git
 - Virtual environment tool (venv, conda, or similar)
 - Basic knowledge of Flask, scikit-learn, and data analysis
@@ -40,14 +40,16 @@ This project adheres to a code of conduct that we expect all contributors to fol
 
 1. Fork the repository on GitHub
 2. Clone your fork locally:
+
    ```bash
-   git clone https://github.com/your-username/energy-consumption-clustering.git
+   git clone https://github.com/Faraazz05/energy-consumption-clustering
    cd energy-consumption-clustering
    ```
 
 3. Add the original repository as upstream:
+
    ```bash
-   git remote add upstream https://github.com/energy-analytics/energy-consumption-clustering.git
+   git remote add upstream https://github.com/Faraazz05/energy-consumption-clustering
    ```
 
 ## Development Setup
@@ -55,23 +57,27 @@ This project adheres to a code of conduct that we expect all contributors to fol
 ### Environment Setup
 
 1. Create and activate a virtual environment:
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 2. Install development dependencies:
+
    ```bash
    pip install -r requirements-dev.txt
    pip install -e .
    ```
 
 3. Set up pre-commit hooks:
+
    ```bash
    pre-commit install
    ```
 
 4. Copy and configure environment variables:
+
    ```bash
    cp .env.example .env
    # Edit .env with your local settings
@@ -80,11 +86,13 @@ This project adheres to a code of conduct that we expect all contributors to fol
 ### Verify Installation
 
 Run the test suite to ensure everything is working:
+
 ```bash
 pytest
 ```
 
 Start the development server:
+
 ```bash
 python run.py
 ```
@@ -96,11 +104,13 @@ Visit `http://localhost:5000` to verify the application is running.
 ### 1. Create a Branch
 
 Create a feature branch for your work:
+
 ```bash
 git checkout -b feature/your-feature-name
 ```
 
 Branch naming conventions:
+
 - `feature/description` - New features
 - `bugfix/description` - Bug fixes
 - `docs/description` - Documentation updates
@@ -117,6 +127,7 @@ Branch naming conventions:
 ### 3. Commit Changes
 
 Write clear, descriptive commit messages:
+
 ```bash
 git add .
 git commit -m "feat: add advanced feature engineering pipeline
@@ -130,6 +141,7 @@ Closes #123"
 ```
 
 Commit message format:
+
 - `feat:` - New features
 - `fix:` - Bug fixes
 - `docs:` - Documentation changes
@@ -145,6 +157,7 @@ git push origin feature/your-feature-name
 ```
 
 Create a pull request on GitHub with:
+
 - Clear title and description
 - Reference to related issues
 - Screenshots for UI changes
@@ -160,7 +173,7 @@ We follow PEP 8 with some modifications:
 - **Imports**: Use absolute imports, group by standard library, third-party, local
 - **Docstrings**: Use Google-style docstrings for all public functions/classes
 - **Type Hints**: Use type hints for function signatures
-- **Naming**: 
+- **Naming**:
   - Functions and variables: `snake_case`
   - Classes: `PascalCase`
   - Constants: `UPPER_SNAKE_CASE`
@@ -432,6 +445,7 @@ def calculate_silhouette_score(X: np.ndarray, labels: np.ndarray) -> float:
 ### README Updates
 
 When adding new features, update the README.md:
+
 - Add to feature list
 - Update installation instructions if needed
 - Add usage examples
@@ -454,11 +468,13 @@ scaler = RobustScaler()
 ### Before Submitting
 
 1. **Test your changes**: Ensure all tests pass
+
    ```bash
    pytest
    ```
 
 2. **Check code quality**: Run linting and formatting
+
    ```bash
    black .
    isort .
@@ -565,7 +581,7 @@ Add any other context or screenshots about the feature request here.
 
 ### Security Issues
 
-For security vulnerabilities, please email security@energyanalytics.com instead of creating a public issue.
+For security vulnerabilities, please email <sp_mohdfaraz@outlook.com> instead of creating a public issue.
 
 ## Community
 
@@ -573,7 +589,7 @@ For security vulnerabilities, please email security@energyanalytics.com instead 
 
 - **GitHub Issues**: Bug reports and feature requests
 - **GitHub Discussions**: General questions and discussions
-- **Email**: security@energyanalytics.com for security issues
+- **Email**: <sp_mohdfaraz@gmail.com> for security issues
 
 ### Getting Help
 
@@ -585,6 +601,7 @@ For security vulnerabilities, please email security@energyanalytics.com instead 
 ### Recognition
 
 Contributors will be recognized in:
+
 - CONTRIBUTORS.md file
 - Release notes
 - Annual contributor highlights

@@ -1,5 +1,7 @@
 # Energy Consumption Clustering Analysis
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A production-ready K-means clustering application for analyzing energy consumption patterns and customer segmentation. Built with Flask, Docker, and advanced ML techniques.
 
 ## 🚀 Features
@@ -65,24 +67,28 @@ python run.py
 ## 📊 Usage
 
 ### 1. Generate Data
+
 - Navigate to the Data Management page
 - Click "Generate New Dataset"
 - Specify number of customers (1K-100K)
 - Choose seasonal variations and anomaly rate
 
 ### 2. Train Model
+
 - Go to the Dashboard
 - Click "Train Model"
 - The system automatically finds optimal K using elbow method and silhouette analysis
 - View clustering results in real-time
 
 ### 3. Analyze Results
+
 - Explore interactive 3D cluster visualizations
 - Review cluster profiles and characteristics
 - Examine performance metrics and evaluation scores
 - Generate and download comprehensive reports
 
 ### 4. Export Reports
+
 - Visit the Analysis page
 - Select report format (PDF, Excel, JSON)
 - Include/exclude visualizations
@@ -91,16 +97,19 @@ python run.py
 ## 🔧 API Endpoints
 
 ### Data Operations
+
 - `POST /api/generate-data` - Generate synthetic dataset
 - `POST /api/upload-data` - Upload CSV data file
 - `POST /api/preprocess-data` - Clean and prepare data
 
 ### Machine Learning
+
 - `POST /api/train-model` - Train K-means clustering model
 - `POST /api/evaluate-model` - Evaluate clustering performance
 - `GET /api/get-visualizations` - Get interactive charts
 
 ### Reporting
+
 - `POST /api/export-report` - Export analysis reports
 - `GET /api/download-data` - Download processed data
 - `GET /api/health` - API health check
@@ -153,6 +162,7 @@ LOG_LEVEL=INFO
 ### Clustering Parameters
 
 Modify `src/config.py` to adjust:
+
 - K-means parameters (max_iter, n_init, tol)
 - K range for optimal selection (2-20)
 - Data generation parameters
@@ -161,11 +171,13 @@ Modify `src/config.py` to adjust:
 ## 🐳 Docker Deployment
 
 ### Development
+
 ```bash
 docker-compose -f docker-compose.yml up
 ```
 
 ### Production
+
 ```bash
 # Set production environment
 export FLASK_ENV=production
@@ -189,6 +201,7 @@ The system identifies 6 distinct energy consumption patterns:
 ## 🔍 Technical Details
 
 ### Machine Learning Pipeline
+
 1. **Data Generation**: Synthetic realistic consumption data
 2. **Preprocessing**: Scaling, outlier detection, feature engineering
 3. **Clustering**: K-means with optimal K determination
@@ -196,6 +209,7 @@ The system identifies 6 distinct energy consumption patterns:
 5. **Visualization**: Interactive PCA-based plotting
 
 ### Technology Stack
+
 - **Backend**: Python, Flask, scikit-learn
 - **Frontend**: HTML5, CSS3, JavaScript, Plotly.js
 - **Database**: File-based storage (CSV, Pickle)
@@ -230,8 +244,9 @@ This project is licensed under the MIT License - see the `LICENSE` file for deta
 ## 📞 Support
 
 For issues and questions:
+
 - Create an issue on GitHub
-- Email: support@energyanalytics.com
+- Email: <sp_mohdfaraz@outlook.com>
 - Documentation: [Project Wiki](wiki-url)
 
 ## 🚀 Future Enhancements
